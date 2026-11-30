@@ -22,6 +22,12 @@
   <!-- Ambient gold dust canvas -->
   <canvas id="shimmer-canvas" aria-hidden="true"></canvas>
 
+  <audio id="invitation-music" src="assets/musik-undangan.wav" loop preload="none"></audio>
+  <button type="button" class="music-control" id="music-control" aria-controls="invitation-music" hidden>
+    <span aria-hidden="true">♫</span>
+    <span id="music-action">Putar musik</span>
+  </button>
+
   <!-- Floating subtle navigation pill (appears on scroll) -->
   <nav class="floating-nav" id="floating-nav" aria-label="Navigasi Undangan">
     <a href="#cover" class="nav-link">Sampul</a>

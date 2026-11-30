@@ -50,6 +50,24 @@ body {
 }
 
 /* ==================== FLOATING NAV ==================== */
+.music-control {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--gold-muted);
+  border-radius: 999px;
+  background: var(--maroon-deep);
+  color: var(--gold-soft);
+  font: 0.85rem 'Lora', serif;
+  cursor: pointer;
+}
+
 .floating-nav {
   position: fixed;
   bottom: 16px;
