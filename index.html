@@ -23,6 +23,7 @@
   <div class="damask-overlay" aria-hidden="true"></div>
   <canvas id="shimmer-canvas" aria-hidden="true"></canvas>
 
+<<<<<<< HEAD
   <!-- Background Wedding Audio (starts at "I would never fall in love again") -->
   <audio id="bg-music" preload="auto">
     <source src="assets/music.mp3#t=36.8" type="audio/mpeg" />
@@ -63,6 +64,22 @@
       <span class="music-label" id="music-status-text">Putar Musik</span>
     </button>
   </div>
+=======
+  <audio id="invitation-music" src="assets/musik-undangan.wav" loop preload="none"></audio>
+  <button type="button" class="music-control" id="music-control" aria-controls="invitation-music" hidden>
+    <span aria-hidden="true">♫</span>
+    <span id="music-action">Putar musik</span>
+  </button>
+
+  <!-- Floating subtle navigation pill (appears on scroll) -->
+  <nav class="floating-nav" id="floating-nav" aria-label="Navigasi Undangan">
+    <a href="#cover" class="nav-link">Sampul</a>
+    <span class="nav-dot" aria-hidden="true">•</span>
+    <a href="#undangan" class="nav-link">Undangan</a>
+    <span class="nav-dot" aria-hidden="true">•</span>
+    <a href="#lokasi" class="nav-link">Lokasi</a>
+  </nav>
+>>>>>>> df223fc7933ad8efc66da58b13655b42939b4aea
 
   <!-- ==================== SECTION 1: COVER / SAMPUL ==================== -->
   <header id="cover" class="cover-section">

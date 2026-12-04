@@ -1,6 +1,34 @@
 (() => {
   'use strict';
 
+  const music = document.getElementById('invitation-music');
+  const musicControl = document.getElementById('music-control');
+  const musicAction = document.getElementById('music-action');
+  const openInvitation = document.getElementById('open-invitation-btn');
+  let pausedByGuest = false;
+
+  function updateMusicControl() {
+    musicAction.textContent = music.paused ? 'Putar musik' : 'Jeda musik';
+  }
+
+  function playMusic() {
+    music.play().catch(updateMusicControl);
+  }
+
+  music.volume = 0.55;
+  music.addEventListener('play', updateMusicControl);
+  music.addEventListener('pause', updateMusicControl);
+  musicControl.hidden = false;
+  musicControl.addEventListener('click', () => {
+    pausedByGuest = !music.paused;
+    if (pausedByGuest) music.pause();
+    else playMusic();
+  });
+  openInvitation.addEventListener('click', () => {
+    if (music.paused && !pausedByGuest) playMusic();
+  });
+  playMusic();
+
   // 1. Optional ?to= guest personalization
   const params = new URLSearchParams(window.location.search);
   const guest = params.get('to');
