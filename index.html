@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Pernikahan — Fidiyah &amp; Slamet (Jojo) | 20 Desember 2026</title>
-  <meta name="description" content="Undangan Pernikahan Fidiyah Nahdliyah, S.Stat &amp; Slamet Raharjo, S.IP.,MA — Minggu, 20 Desember 2026 di Gedung Graha Wicaksana Abdi Negara (KORPRI), Sumenep." />
+  <title>Undangan Pernikahan — Fifid &amp; Jojo | 20 Desember 2026</title>
+  <meta name="description" content="Undangan Pernikahan Fidiyah Nahdliyah, S.Stat (Fifid) &amp; Slamet Raharjo, S.IP.,MA (Jojo) — Minggu, 20 Desember 2026 di Gedung Graha Wicaksana Abdi Negara (KORPRI), Sumenep." />
 
   <!-- Open Graph / WhatsApp Preview -->
-  <meta property="og:title" content="Undangan Pernikahan — Fidiyah &amp; Slamet (Jojo)" />
+  <meta property="og:title" content="Undangan Pernikahan — Fifid &amp; Jojo" />
   <meta property="og:description" content="Minggu, 20 Desember 2026 · Gedung Graha Wicaksana Abdi Negara (KORPRI), Sumenep" />
   <meta property="og:type" content="website" />
 
@@ -19,21 +19,64 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient gold dust canvas -->
+  <!-- Subtle silk damask maroon pattern + ambient gold dust -->
+  <div class="damask-overlay" aria-hidden="true"></div>
   <canvas id="shimmer-canvas" aria-hidden="true"></canvas>
 
-  <!-- Floating subtle navigation pill (appears on scroll) -->
-  <nav class="floating-nav" id="floating-nav" aria-label="Navigasi Undangan">
-    <a href="#cover" class="nav-link">Sampul</a>
-    <span class="nav-dot" aria-hidden="true">•</span>
-    <a href="#undangan" class="nav-link">Undangan</a>
-    <span class="nav-dot" aria-hidden="true">•</span>
-    <a href="#lokasi" class="nav-link">Lokasi</a>
-  </nav>
+  <!-- Background Wedding Audio (starts at "I would never fall in love again") -->
+  <audio id="bg-music" preload="auto">
+    <source src="assets/music.mp3#t=36.8" type="audio/mpeg" />
+  </audio>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Floating Bottom Bar: Quick Nav + Music Controller -->
+  <div class="floating-dock visible" id="floating-dock">
+    <nav class="floating-nav" id="floating-nav" aria-label="Navigasi Undangan">
+      <a href="#cover" class="nav-link">Sampul</a>
+      <span class="nav-dot" aria-hidden="true">•</span>
+      <a href="#undangan" class="nav-link">Undangan</a>
+      <span class="nav-dot" aria-hidden="true">•</span>
+      <a href="#lokasi" class="nav-link">Lokasi</a>
+    </nav>
+
+    <div class="dock-sep" id="dock-sep" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="music-btn"
+      id="music-toggle-btn"
+      aria-label="Putar atau jeda musik latar"
+      title="Putar / Jeda Musik"
+    >
+      <span class="vinyl-disc" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M12 3a9 9 0 0 1 6.36 2.64" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span class="music-label" id="music-status-text">Putar Musik</span>
+    </button>
+  </div>
 
   <!-- ==================== SECTION 1: COVER / SAMPUL ==================== -->
   <header id="cover" class="cover-section">
     <div class="cover-glow" aria-hidden="true"></div>
+
+    <!-- Delicate Corner Filigree -->
+    <svg class="corner-flourish corner-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M8 112V24C8 15.2 15.2 8 24 8h88M18 82V26c0-4.4 3.6-8 8-8h56" stroke="#e6cb88" stroke-opacity="0.32" stroke-width="1.2" />
+      <circle cx="24" cy="24" r="3" fill="#e6cb88" fill-opacity="0.45" />
+    </svg>
+    <svg class="corner-flourish corner-tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M8 112V24C8 15.2 15.2 8 24 8h88M18 82V26c0-4.4 3.6-8 8-8h56" stroke="#e6cb88" stroke-opacity="0.32" stroke-width="1.2" />
+      <circle cx="24" cy="24" r="3" fill="#e6cb88" fill-opacity="0.45" />
+    </svg>
 
     <div class="cover-inner">
       <!-- Personalized guest banner (shown only when ?to= is provided in URL) -->
@@ -49,28 +92,38 @@
 
       <h1 class="cover-script reveal delay-1">Married</h1>
 
-      <!-- Vintage Ornate Frame with Childhood Photos -->
+      <!-- Ornate Vintage Frame with New Childhood Couple Photo -->
       <div class="vintage-frame-wrap reveal delay-2">
-        <!-- Crisp double-line bracket frame matching reference -->
-        <svg class="vintage-frame-svg" viewBox="0 0 420 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Outer ornate bracket -->
-          <path d="M36 10 H384 C384 26 394 36 410 36 V274 C394 274 384 284 384 300 H36 C36 284 26 274 10 274 V36 C26 36 36 26 36 10 Z"
-                stroke="#f3e5c8" stroke-width="2.2" />
-          <!-- Inner ornate bracket -->
-          <path d="M44 19 H376 C376 34 386 44 401 44 V266 C386 266 376 276 376 291 H44 C44 276 34 266 19 266 V44 C34 44 44 34 44 19 Z"
-                stroke="#e2c785" stroke-width="1.3" stroke-opacity="0.88" />
+        <div class="frame-halo" aria-hidden="true"></div>
+
+        <!-- Double-line gold-and-cream bracket frame -->
+        <svg class="vintage-frame-svg" viewBox="0 0 420 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M36 10 H384 C384 26 394 36 410 36 V434 C394 434 384 444 384 460 H36 C36 444 26 434 10 434 V36 C26 36 36 26 36 10 Z"
+                stroke="#f3e5c8" stroke-width="2" stroke-opacity="0.92" />
+          <path d="M44 19 H376 C376 34 386 44 401 44 V426 C386 426 376 436 376 451 H44 C44 436 34 426 19 426 V44 C34 44 44 34 44 19 Z"
+                stroke="#e6cb88" stroke-width="1.2" stroke-opacity="0.72" />
+          <!-- Top & bottom diamond accents -->
+          <path d="M210 5 L215 10 L210 15 L205 10 Z" fill="#e6cb88" />
+          <path d="M210 455 L215 460 L210 465 L205 460 Z" fill="#e6cb88" />
         </svg>
 
         <div class="vintage-frame-content">
-          <span class="kid-label kid-label-left">fidiyah</span>
-          <img
-            src="assets/childhood-kids.png"
-            alt="Foto masa kecil Fidiyah dan Jojo"
-            class="kids-photo"
-            width="290"
-            height="201"
-          />
-          <span class="kid-label kid-label-right">jojo</span>
+          <div class="portrait-mat">
+            <img
+              src="assets/childhood-couple.jpg"
+              alt="Foto masa kecil Jojo dan Fifid"
+              class="kids-photo"
+              width="796"
+              height="974"
+            />
+            <div class="portrait-vignette" aria-hidden="true"></div>
+          </div>
+
+          <div class="portrait-nameplate">
+            <span class="kid-label kid-label-left">jojo</span>
+            <span class="kid-amp" aria-hidden="true">&amp;</span>
+            <span class="kid-label kid-label-right">fifid</span>
+          </div>
         </div>
       </div>
 
@@ -82,17 +135,14 @@
           <span class="cd-num" id="cd-days">00</span>
           <span class="cd-label">Hari</span>
         </div>
-        <span class="cd-sep" aria-hidden="true">:</span>
         <div class="cd-item">
           <span class="cd-num" id="cd-hours">00</span>
           <span class="cd-label">Jam</span>
         </div>
-        <span class="cd-sep" aria-hidden="true">:</span>
         <div class="cd-item">
           <span class="cd-num" id="cd-mins">00</span>
           <span class="cd-label">Menit</span>
         </div>
-        <span class="cd-sep" aria-hidden="true">:</span>
         <div class="cd-item">
           <span class="cd-num" id="cd-secs">00</span>
           <span class="cd-label">Detik</span>
@@ -100,6 +150,10 @@
       </div>
 
       <a href="#undangan" class="open-btn reveal delay-4" id="open-invitation-btn">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7l8 5 8-5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+        </svg>
         <span>Buka Undangan</span>
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
@@ -111,7 +165,7 @@
   <!-- ==================== SECTION 2: FORMAL INVITATION ==================== -->
   <main id="undangan" class="invitation-section">
     <div class="invitation-stage">
-      <!-- Left & Right Botanical Floral Borders (matching Image 1) -->
+      <!-- Left & Right Botanical Floral Borders -->
       <div class="floral-border floral-left" aria-hidden="true">
         <img src="assets/floral-left.png" alt="" loading="lazy" />
       </div>
@@ -119,12 +173,20 @@
         <img src="assets/floral-right.png" alt="" loading="lazy" />
       </div>
 
-      <!-- Subtle hairline gold frame inside the stage -->
+      <!-- Double Gold Inner Frame -->
       <div class="card-border-accent" aria-hidden="true"></div>
+      <div class="card-border-inner" aria-hidden="true"></div>
 
       <article class="invitation-content">
         <!-- Opening Prayer & Salam -->
         <header class="inv-header reveal">
+          <div class="ornament-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
+            </svg>
+            <span></span>
+          </div>
           <p class="bismillah">Bismillahirrahmanirrahim</p>
           <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
           <p class="intro-text">
@@ -133,16 +195,20 @@
           </p>
         </header>
 
-        <!-- Bride & Groom -->
+        <!-- Bride & Groom Velvet Cards -->
         <section class="couple-block" aria-label="Mempelai">
-          <div class="person-card reveal">
+          <div class="velvet-card person-card reveal">
             <h2 class="person-name">Fidiyah Nahdliyah, S.Stat</h2>
             <p class="person-parents">Putri Pertama dari Bapak Drs. Ec. A. Tirmidi, MM &amp; Ibu Siti Sa'diyah</p>
           </div>
 
-          <p class="couple-connector reveal">dengan</p>
+          <div class="connector-row reveal" aria-hidden="false">
+            <span class="connector-line"></span>
+            <p class="couple-connector">dengan</p>
+            <span class="connector-line"></span>
+          </div>
 
-          <div class="person-card reveal">
+          <div class="velvet-card person-card reveal">
             <h2 class="person-name">Slamet Raharjo, S.IP.,MA</h2>
             <p class="person-parents">Putra Ketiga dari Bapak Habidin (Alm) &amp; Ibu Sahrati</p>
           </div>
@@ -152,30 +218,53 @@
         <section id="lokasi" class="schedule-block" aria-label="Waktu dan Tempat Acara">
           <p class="schedule-lead reveal">yang Insya Allah akan diselenggarakan pada :</p>
 
-          <p class="wedding-date reveal">MINGGU, 20 DESEMBER 2026</p>
+          <div class="date-ribbon reveal">
+            <span class="ribbon-line" aria-hidden="true"></span>
+            <p class="wedding-date">MINGGU, 20 DESEMBER 2026</p>
+            <span class="ribbon-line" aria-hidden="true"></span>
+          </div>
 
           <div class="events-grid reveal">
-            <div class="event-col">
+            <div class="velvet-card event-col">
+              <div class="event-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="9" cy="13" r="5" />
+                  <circle cx="15" cy="13" r="5" />
+                  <path d="M12 5l1.5 2h-3L12 5z" />
+                </svg>
+              </div>
               <h3 class="event-title">AKAD NIKAH</h3>
               <p class="event-time">Pukul 07.00 WIB - Selesai</p>
             </div>
-            <div class="events-divider" aria-hidden="true"></div>
-            <div class="event-col">
+
+            <div class="velvet-card event-col">
+              <div class="event-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
               <h3 class="event-title">RESEPSI</h3>
               <p class="event-time">Pukul 19.00 WIB - Selesai</p>
             </div>
           </div>
 
-          <div class="venue-block reveal">
+          <div class="velvet-card venue-block reveal">
+            <div class="venue-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+            </div>
             <h3 class="venue-name">GEDUNG GRAHA WICAKSANA ABDI NEGARA (KORPRI)</h3>
-            <p class="venue-address">Jl. Dr. Cipto, Kolor, Kec. Kota Sumenep, Kabupaten Sumenep</p>
+            <p class="venue-address" id="venue-address-text">Jl. Dr. Cipto, Kolor, Kec. Kota Sumenep, Kabupaten Sumenep</p>
 
             <div class="action-row">
               <a
                 href="https://www.google.com/maps/search/?api=1&query=Gedung+Graha+Wicaksana+Abdi+Negara+KORPRI+Jl.+Dr.+Cipto+Kolor+Kota+Sumenep+Kabupaten+Sumenep"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="action-pill"
+                class="action-pill action-pill-primary"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />
@@ -191,12 +280,28 @@
                 </svg>
                 <span>Simpan Tanggal</span>
               </button>
+
+              <button type="button" class="action-pill" id="copy-address-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Salin Alamat</span>
+              </button>
             </div>
           </div>
         </section>
 
         <!-- Closing Blessing & Families -->
         <footer class="inv-footer">
+          <div class="ornament-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
+            </svg>
+            <span></span>
+          </div>
+
           <p class="closing-text reveal">
             Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i<br class="desktop-br" />
             berkenan hadir untuk memberikan do'a restu kepada kedua mempelai.

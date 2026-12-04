@@ -13,7 +13,154 @@
     }
   }
 
-  // 2. Live Countdown to Sunday, 20 December 2026, 07:00 WIB (UTC+7)
+  // 2. Background Music ("I would never fall in love again" chorus cue)
+  const CHORUS_START_SEC = 36.8;
+  const audio = document.getElementById('bg-music');
+  const musicBtn = document.getElementById('music-toggle-btn');
+  const musicStatus = document.getElementById('music-status-text');
+  const openBtn = document.getElementById('open-invitation-btn');
+
+  let isPlaying = false;
+  let hasCuedChorus = false;
+  let fadeTimer = null;
+
+  function updateMusicUI(playing) {
+    isPlaying = playing;
+    if (!musicBtn) return;
+    musicBtn.classList.toggle('playing', playing);
+    if (musicStatus) {
+      musicStatus.textContent = playing ? 'Jeda Musik' : 'Putar Musik';
+    }
+  }
+
+  function cueToChorus() {
+    if (!audio) return;
+    try {
+      if (audio.currentTime < CHORUS_START_SEC - 0.5 || !hasCuedChorus) {
+        audio.currentTime = CHORUS_START_SEC;
+        hasCuedChorus = true;
+      }
+    } catch {
+      // Metadata not ready yet; handled on loadedmetadata
+    }
+  }
+
+  function fadeInVolume() {
+    if (!audio) return;
+    clearInterval(fadeTimer);
+    audio.volume = 0.05;
+    fadeTimer = setInterval(() => {
+      if (audio.paused) {
+        clearInterval(fadeTimer);
+        return;
+      }
+      if (audio.volume < 0.85) {
+        audio.volume = Math.min(0.85, audio.volume + 0.08);
+      } else {
+        clearInterval(fadeTimer);
+      }
+    }, 45);
+  }
+
+  async function startMusicFromChorus(forceSeek = false) {
+    if (!audio) return false;
+    if (forceSeek || !hasCuedChorus) {
+      cueToChorus();
+    }
+    try {
+      await audio.play();
+      fadeInVolume();
+      updateMusicUI(true);
+      return true;
+    } catch {
+      updateMusicUI(false);
+      return false;
+    }
+  }
+
+  if (audio) {
+    audio.addEventListener('loadedmetadata', () => {
+      if (!hasCuedChorus && audio.paused) {
+        cueToChorus();
+      }
+    });
+
+    // When song finishes, loop cleanly back to "I would never fall in love again"
+    audio.addEventListener('ended', () => {
+      hasCuedChorus = false;
+      startMusicFromChorus(true);
+    });
+
+    audio.addEventListener('pause', () => {
+      if (!audio.ended) updateMusicUI(false);
+    });
+
+    audio.addEventListener('play', () => {
+      updateMusicUI(true);
+    });
+
+    // Try autoplay immediately (works if browser allows; otherwise first interaction starts it)
+    startMusicFromChorus(true);
+
+    const startOnFirstInteraction = () => {
+      if (!isPlaying) {
+        startMusicFromChorus(!hasCuedChorus);
+      }
+      window.removeEventListener('pointerdown', startOnFirstInteraction);
+      window.removeEventListener('keydown', startOnFirstInteraction);
+    };
+    window.addEventListener('pointerdown', startOnFirstInteraction, { passive: true });
+    window.addEventListener('keydown', startOnFirstInteraction, { passive: true });
+  }
+
+  if (musicBtn && audio) {
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        startMusicFromChorus(!hasCuedChorus);
+      } else {
+        clearInterval(fadeTimer);
+        audio.pause();
+        updateMusicUI(false);
+      }
+    });
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      startMusicFromChorus(!hasCuedChorus);
+    });
+  }
+
+  // 3. Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimeout = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2600);
+  }
+
+  // 4. Copy Venue Address
+  const copyAddrBtn = document.getElementById('copy-address-btn');
+  const venueAddrEl = document.getElementById('venue-address-text');
+  if (copyAddrBtn && venueAddrEl) {
+    copyAddrBtn.addEventListener('click', async () => {
+      const fullVenue = `Gedung Graha Wicaksana Abdi Negara (KORPRI), ${venueAddrEl.textContent.trim()}`;
+      try {
+        await navigator.clipboard.writeText(fullVenue);
+        showToast('Alamat lokasi berhasil disalin!');
+      } catch {
+        showToast('Alamat: Jl. Dr. Cipto, Kolor, Sumenep');
+      }
+    });
+  }
+
+  // 5. Live Countdown to Sunday, 20 December 2026, 07:00 WIB (UTC+7)
   const targetTime = new Date('2026-12-20T07:00:00+07:00').getTime();
   const elDays = document.getElementById('cd-days');
   const elHours = document.getElementById('cd-hours');
@@ -45,20 +192,20 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 3. Save to Calendar (.ics download)
+  // 6. Save to Calendar (.ics download)
   const saveCalBtn = document.getElementById('save-calendar-btn');
   if (saveCalBtn) {
     saveCalBtn.addEventListener('click', () => {
       const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Undangan Pernikahan Fidiyah & Slamet//ID',
+        'PRODID:-//Undangan Pernikahan Fifid & Jojo//ID',
         'BEGIN:VEVENT',
-        'UID:fidiyah-slamet-20261220@wedding',
-        'DTSTAMP:20261128T000000Z',
+        'UID:fifid-jojo-20261220@wedding',
+        'DTSTAMP:20261204T000000Z',
         'DTSTART;TZID=Asia/Jakarta:20261220T070000',
         'DTEND;TZID=Asia/Jakarta:20261220T220000',
-        'SUMMARY:Pernikahan Fidiyah Nahdliyah & Slamet Raharjo',
+        'SUMMARY:Pernikahan Fidiyah Nahdliyah (Fifid) & Slamet Raharjo (Jojo)',
         'DESCRIPTION:Akad Nikah: Pukul 07.00 WIB - Selesai\\nResepsi: Pukul 19.00 WIB - Selesai',
         'LOCATION:Gedung Graha Wicaksana Abdi Negara (KORPRI), Jl. Dr. Cipto, Kolor, Kec. Kota Sumenep, Kabupaten Sumenep',
         'END:VEVENT',
@@ -69,31 +216,16 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'Pernikahan-Fidiyah-Slamet-20-Des-2026.ics';
+      a.download = 'Pernikahan-Fifid-Jojo-20-Des-2026.ics';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('File kalender berhasil diunduh!');
     });
   }
 
-  // 4. Floating Nav visibility
-  const floatingNav = document.getElementById('floating-nav');
-  const coverSection = document.getElementById('cover');
-
-  function toggleNav() {
-    if (!floatingNav || !coverSection) return;
-    const threshold = coverSection.offsetHeight * 0.55;
-    if (window.scrollY > threshold) {
-      floatingNav.classList.add('visible');
-    } else {
-      floatingNav.classList.remove('visible');
-    }
-  }
-  window.addEventListener('scroll', toggleNav, { passive: true });
-  toggleNav();
-
-  // 5. Scroll Reveal Animations
+  // 7. Scroll Reveal Animations
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -112,14 +244,14 @@
     reveals.forEach((el) => el.classList.add('in-view'));
   }
 
-  // 6. Subtle Ambient Gold Shimmer Particles (matching Image 2 glow)
+  // 8. Subtle Ambient Gold Shimmer Particles
   const canvas = document.getElementById('shimmer-canvas');
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
     let width = 0;
     let height = 0;
     const particles = [];
-    const COUNT = 38;
+    const COUNT = 42;
 
     function resize() {
       width = canvas.width = window.innerWidth;
@@ -132,7 +264,7 @@
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.8 + 0.5,
+          r: Math.random() * 1.9 + 0.5,
           vx: (Math.random() - 0.5) * 0.18,
           vy: -Math.random() * 0.25 - 0.06,
           alpha: Math.random() * 0.45 + 0.15,
